@@ -1,0 +1,54 @@
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/index">Blog</a>
+
+        <div class="navbar-nav ms-auto d-flex align-items-center">
+
+            {% if session.get("user_id") %}
+
+                <a class="nav-link text-white" href="/index">Головна</a>
+                <a class="nav-link text-white" href="/about">Про автора</a>
+
+                {% if session.get("role") == "admin" %}
+                    <a class="nav-link text-warning" href="/user/edit">
+                        Редагувати профіль
+                    </a>
+                {% endif %}
+
+                <a href="/about" class="d-flex align-items-center text-decoration-none ms-3">
+
+                    <div class="avatar-circle">
+                        {% if session.get("login") %}
+                            {{ session.get("login")[0].upper() }}
+                        {% else %}
+                            ?
+                        {% endif %}
+                    </div>
+
+                    <span class="username">
+                        {{ session.get("login", "Користувач") }}
+                    </span>
+
+                </a>
+
+                <a class="nav-link text-danger ms-3" href="/out">
+                    Вихід
+                </a>
+
+            {% else %}
+
+                <a class="nav-link text-white" href="/auth">
+                    Вхід
+                </a>
+
+                <a class="nav-link text-white" href="/register">
+                    Реєстрація
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<h2>Редагування профілю</h2>
+
+{% for e in errors %}
+<div class="alert alert-danger">{{ e }}</div>
+{% endfor %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input class="form-control mb-2" name="name" value="{{ user['name'] }}">
+    <input class="form-control mb-2" name="login" value="{{ user['login'] }}">
+
+    <input class="form-control mb-2" type="password" name="password" placeholder="Новий пароль">
+    <input class="form-control mb-2" type="password" name="password2" placeholder="Повтор">
+
+    <input class="form-control mb-2" type="file" name="image">
+
+    <textarea class="form-control mb-2" name="description_short">{{ user['description_short'] }}</textarea>
+    <textarea class="form-control mb-2" name="description">{{ user['description'] }}</textarea>
+
+    <button class="btn btn-success">Зберегти</button>
+</form>
+
+{% endblock %}

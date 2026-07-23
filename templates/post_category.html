@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<h2>{{ category['category_name'] }}</h2>
+
+{% for e in errors %}
+<div class="alert alert-danger">{{ e }}</div>
+{% endfor %}
+
+{% if can_edit %}
+
+<form method="POST" enctype="multipart/form-data" class="mb-4">
+
+    <input class="form-control mb-2" name="title" placeholder="Заголовок">
+    <textarea class="form-control mb-2" name="text" placeholder="Текст"></textarea>
+    <input class="form-control mb-2" type="file" name="image">
+
+    <button class="btn btn-success">Додати пост</button>
+</form>
+
+{% endif %}
+
+<div class="row">
+
+{% for post in posts %}
+
+<div class="col-md-4 mb-3">
+
+<div class="card p-2">
+
+    {% if post['image'] %}
+    <img src="{{ url_for('static', filename='uploads/' + post['image']) }}" class="img-fluid">
+    {% endif %}
+
+    <h5>{{ post['title'] }}</h5>
+    <p>{{ post['text'][:100] }}...</p>
+
+    <a href="/post/view/{{ post['post_id'] }}" class="btn btn-primary mt-2">Читати</a>
+
+    {% if session.get("role") == "admin" %}
+    <a href="/post/delete/{{ post['post_id'] }}" class="btn btn-danger mt-2">Видалити</a>
+    {% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

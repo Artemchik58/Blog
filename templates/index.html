@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="row">
+
+    <!-- БАНЕР -->
+    <div class="col-lg-9">
+
+        <div class="position-relative mb-4">
+
+            <img
+                src="{{ url_for('static', filename='images/banner.jpg') }}"
+                class="img-fluid rounded w-100"
+                style="height:450px; object-fit:cover;">
+
+            <div class="position-absolute top-50 start-50 translate-middle text-center">
+
+                <h1 class="display-4 text-white fw-bold">
+                    My Blog
+                </h1>
+
+                <p class="lead text-white">
+                    Ласкаво просимо!
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- КАТЕГОРІЇ -->
+    <div class="col-lg-3">
+
+        <div class="card p-3">
+
+            <h4>Категорії</h4>
+
+            <div class="list-group">
+
+                {% for category in categories %}
+
+                <a
+                    href="/index?category={{ category.category_id }}"
+                    class="list-group-item list-group-item-action">
+
+                    {{ category.category_name }}
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+            {% if session.get("role") == "admin" %}
+
+            <a
+                href="/category/add"
+                class="btn btn-success mt-3">
+
+                ➕ Додати категорію
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% if current_category %}
+
+<hr>
+
+<h2 class="mb-4">
+    {{ current_category.category_name }}
+</h2>
+
+<div class="row">
+
+{% for post in posts %}
+
+<div class="col-lg-4 mb-4">
+
+    <div class="card h-100">
+
+        {% if post.image %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + post.image) }}"
+            class="card-img-top">
+
+        {% endif %}
+
+        <div class="card-body">
+
+            <h5>{{ post.title }}</h5>
+
+            <p>{{ post.text[:120] }}...</p>
+
+            <a
+                href="/post/view/{{ post.post_id }}"
+                class="btn btn-primary">
+                Читати
+            </a>
+
+            {% if session.get("role") == "admin" %}
+
+            <a
+                href="/post/edit/{{ post.post_id }}"
+                class="btn btn-warning">
+                Редагувати
+            </a>
+
+            <a
+                href="/post/delete/{{ post.post_id }}"
+                class="btn btn-danger"
+                onclick="return confirm('Видалити цей пост?')">
+                Видалити
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% if session.get("role") == "admin" %}
+
+<div class="text-center mt-4">
+
+    <a
+        href="/post/add/{{ current_category.category_id }}"
+        class="btn btn-success btn-lg">
+
+        ➕ Додати пост
+
+    </a>
+
+    <a
+        href="/category/delete/{{ current_category.category_id }}"
+        class="btn btn-danger btn-lg ms-2"
+        onclick="return confirm('Видалити категорію разом з усіма постами?')">
+
+        🗑 Видалити категорію
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

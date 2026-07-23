@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2>➕ Додати пост</h2>
+
+    <h4 class="mb-3 text-muted">
+        Категорія: {{ category.category_name }}
+    </h4>
+
+    {% for e in errors %}
+    <div class="alert alert-danger">{{ e }}</div>
+    {% endfor %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input
+                class="form-control mb-3"
+                name="title"
+                placeholder="Заголовок">
+
+        <textarea
+                class="form-control mb-3"
+                name="text"
+                rows="5"
+                placeholder="Текст поста"></textarea>
+
+        <input
+                class="form-control mb-3"
+                type="file"
+                name="image">
+
+        <button class="btn btn-success">
+            Опублікувати
+        </button>
+
+        <a href="/index?category={{ category.category_id }}"
+           class="btn btn-secondary">
+            Назад
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

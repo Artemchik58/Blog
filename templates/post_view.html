@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<a href="javascript:history.back()" class="btn btn-secondary mb-3">Назад</a>
+
+<div class="card p-3">
+
+    <h3>{{ category['category_name'] }}</h3>
+    <h4>{{ post['title'] }}</h4>
+
+    {% if post['image'] %}
+    <img src="{{ url_for('static', filename='uploads/' + post['image']) }}" class="img-fluid mb-3">
+    {% endif %}
+
+    <p>{{ post['text'] }}</p>
+    <small>{{ post['datetime'] }}</small>
+
+</div>
+
+{% endblock %}

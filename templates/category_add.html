@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2>➕ Додати категорію</h2>
+
+    <form method="POST">
+
+        <input
+                class="form-control mb-3"
+                name="name"
+                placeholder="Назва категорії">
+
+        <button class="btn btn-success">
+            Створити
+        </button>
+
+        <a href="/index" class="btn btn-secondary">
+            Назад
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

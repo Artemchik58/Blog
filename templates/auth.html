@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<h2>Авторизація</h2>
+
+{% for e in errors %}
+<div class="alert alert-danger">{{ e }}</div>
+{% endfor %}
+
+<form method="POST">
+
+    <input class="form-control mb-2" name="login" placeholder="Логін">
+    <input class="form-control mb-2" type="password" name="password" placeholder="Пароль">
+
+    <button class="btn btn-primary">Увійти</button>
+</form>
+
+<hr>
+
+<a href="/register" class="btn btn-success">Реєстрація</a>
+
+{% endblock %}

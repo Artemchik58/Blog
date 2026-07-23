@@ -1,0 +1,157 @@
+/* ===== FULL SCREEN BACKGROUND ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+
+    background: url("/static/images/banner.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* затемнення поверх фону */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* ===== NAVBAR GLASS ===== */
+.navbar {
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    margin-top: 30px;
+}
+
+/* ===== GLASS CARDS ===== */
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    color: #fff;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border-radius: 10px;
+}
+
+/* primary */
+.btn-primary {
+    background: #4da3ff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #1f86ff;
+}
+
+/* success */
+.btn-success {
+    background: #2ecc71;
+    border: none;
+}
+
+/* danger */
+.btn-danger {
+    background: #e74c3c;
+    border: none;
+}
+
+/* ===== TEXT ===== */
+h1, h2, h3, h4, h5 {
+    font-weight: bold;
+}
+
+/* ===== LINKS ===== */
+a {
+    color: #4da3ff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #82cfff;
+}
+
+/* ===== IMAGES ===== */
+img {
+    border-radius: 12px;
+}
+
+/* avatars */
+.avatar-small {
+    width: 140px;
+    border-radius: 12px;
+}
+
+.avatar-big {
+    width: 320px;
+    border-radius: 16px;
+}
+
+/* ===== BANNER (якщо лишився в HTML) ===== */
+.banner img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.footer-line {
+    border-top: 1px solid #e6e6e6;  /* тонка біла/сіра лінія */
+    padding: 10px 0;
+    margin-top: 40px;
+    background: transparent;
+    color: #888;
+    font-size: 14px;
+}
+
+/* ===== ACCOUNT ===== */
+
+.avatar-circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#8d6e63;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.avatar-circle:hover{
+    transform:scale(1.08);
+}
+
+.username{
+    color:white;
+    margin-left:10px;
+    font-size:16px;
+    font-weight:600;
+}
+
+.username:hover{
+    color:#ddd;
+}
